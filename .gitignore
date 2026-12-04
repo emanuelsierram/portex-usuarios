@@ -12,6 +12,7 @@ build/
 !.env.example
 application*.properties
 !application.example.properties
+!/src/main/resources/application.properties
 
 # Runtime and generated files
 *.log
