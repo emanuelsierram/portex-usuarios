@@ -16,6 +16,7 @@ public class RepositorioUsuarioMysql implements RepositorioUsuario {
     private static final String SQL_ELIMINAR_ROL = "DELETE FROM portafolio.user_role WHERE usuario = :usuario AND rol = :rol";
     private static final String SQL_ELIMINAR_ROLES_USUARIO = "DELETE FROM portafolio.user_role WHERE usuario = :usuario";
     private static final String SQL_ELIMINAR_USUARIO = "DELETE FROM portafolio.users WHERE usuario = :usuario";
+    private static final String SQL_DESACTIVAR_USUARIO = "UPDATE portafolio.users SET desabilitado = 1 WHERE usuario = :usuario";
 
     private final CustomNamedParameterJdbcTemplate jdbc;
 
@@ -50,5 +51,11 @@ public class RepositorioUsuarioMysql implements RepositorioUsuario {
         MapSqlParameterSource params = new MapSqlParameterSource("usuario", usuario);
         jdbc.getNamedParameterJdbcTemplate().update(SQL_ELIMINAR_ROLES_USUARIO, params);
         jdbc.getNamedParameterJdbcTemplate().update(SQL_ELIMINAR_USUARIO, params);
+    }
+
+    @Override
+    public void desactivar(String usuario) {
+        MapSqlParameterSource params = new MapSqlParameterSource("usuario", usuario);
+        jdbc.getNamedParameterJdbcTemplate().update(SQL_DESACTIVAR_USUARIO, params);
     }
 }

@@ -49,4 +49,14 @@ class ServicioGestionarUsuarioTest {
 
         verify(repositorioUsuario).eliminar("3010000000");
     }
+
+    @Test
+    void desactivarUsuarioDelegaEnRepositorio() {
+        RepositorioUsuario repositorioUsuario = mock(RepositorioUsuario.class);
+        ServicioGestionarUsuario servicio = new ServicioGestionarUsuario(repositorioUsuario);
+
+        servicio.desactivar("3010000000");
+
+        verify(repositorioUsuario).desactivar("3010000000");
+    }
 }

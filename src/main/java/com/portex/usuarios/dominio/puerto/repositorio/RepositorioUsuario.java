@@ -7,4 +7,5 @@ public interface RepositorioUsuario {
     void asignarRol(String usuario, String rol);
     void eliminarRol(String usuario, String rol);
     void eliminar(String usuario);
+    void desactivar(String usuario);
 }

@@ -26,4 +26,8 @@ public class ServicioGestionarUsuario {
     public void eliminar(String usuario) {
         repositorioUsuario.eliminar(usuario);
     }
+
+    public void desactivar(String usuario) {
+        repositorioUsuario.desactivar(usuario);
+    }
 }

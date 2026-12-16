@@ -69,4 +69,16 @@ class UsuarioControladorTest {
         verify(servicio).eliminar("3010000000");
         assertEquals(HttpStatus.NO_CONTENT, respuesta.getStatusCode());
     }
+
+    @Test
+    void desactivarUsuarioRetornaSinContenido() {
+        ServicioGestionarUsuario servicio = mock(ServicioGestionarUsuario.class);
+        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
+        UsuarioControlador controlador = new UsuarioControlador(servicio, passwordEncoder);
+
+        ResponseEntity<Void> respuesta = controlador.desactivar("3010000000");
+
+        verify(servicio).desactivar("3010000000");
+        assertEquals(HttpStatus.NO_CONTENT, respuesta.getStatusCode());
+    }
 }
